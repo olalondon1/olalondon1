@@ -1,0 +1,69 @@
+name: Publish Python tools
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-tools.yml]
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publish:
+    if: github.repository == 'olalondon1/olalondon1' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tool: data-pace
+            rev: cd42f0f1c46d3438959f579dc3d5cd4e0be0e50c
+          - tool: outage-union
+            rev: 4ec6cba152d8ab50c1e101ee8bf41c3ea5059f87
+          - tool: contrast-pair
+            rev: 26109ae0cf358a1eb764619240d14ea5c9e0baac
+          - tool: kit-ledger
+            rev: 71a24c381941710e8894b9d94518671877631b9a
+          - tool: surplus-route
+            rev: 9c4e1907d7b69561e95ac7b93a3004a9831777ea
+          - tool: rain-tank-log
+            rev: 1d2f5645fac283a57c78575c7680b58adbd762c7
+    env:
+      TOOL: ${{ matrix.tool }}
+      REV: ${{ matrix.rev }}
+    steps:
+      - name: Fetch the reviewed source and build a standalone CLI
+        run: |
+          set -euo pipefail
+          repo="https://github.com/olalondon1/$TOOL"
+          git init -q src
+          git -C src fetch --depth=1 "$repo.git" "$REV"
+          git -C src checkout -q --detach FETCH_HEAD
+          test "$(git -C src rev-parse HEAD)" = "$REV"
+          mkdir build
+          cp src/{app.py,test_app.py,README.md} build/
+          if test -f src/example.csv; then cp src/example.csv build/; fi
+          cat > build/Dockerfile <<'DOCKER'
+          FROM python:3.13-slim
+          ENV PYTHONDONTWRITEBYTECODE=1
+          WORKDIR /opt/tool
+          COPY . .
+          USER 10001:10001
+          RUN python -m unittest -v
+          WORKDIR /tmp
+          ENTRYPOINT ["python", "/opt/tool/app.py"]
+          CMD ["--help"]
+          DOCKER
+          docker build --label "org.opencontainers.image.source=$repo"             --label "org.opencontainers.image.revision=$REV"             --label "org.opencontainers.image.description=$(sed -n '3p' src/README.md | cut -c1-250)"             -t "ghcr.io/olalondon1/$TOOL:$REV" build
+          docker run --rm --network none "ghcr.io/olalondon1/$TOOL:$REV" --help
+      - name: Publish the tested image
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io' EXIT
+          image="ghcr.io/olalondon1/$TOOL"
+          docker push "$image:$REV"
+          docker tag "$image:$REV" "$image:latest"
+          docker push "$image:latest"
