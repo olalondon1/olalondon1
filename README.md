@@ -8,7 +8,9 @@ I’m a developer based in **Nigeria**. I build Python tools that schools and co
 
 ## How long was the internet actually down?
 
-Imagine a router reports an outage from **09:00 to 09:30**. A second monitor reports **09:20 to 09:45**. Adding those reports gives 55 minutes, but the network was down for **45 minutes**.
+A router reports an outage from **09:00 to 09:30**. A second monitor reports **09:20 to 09:45**. Would you report 45 or 55 minutes of downtime?
+
+**[Try the interactive demo →](https://olalondon1.github.io/outage-union/)** Move the second alert and watch the total change. No installation needed.
 
 I built [Outage Union](https://github.com/olalondon1/outage-union) to catch that overlap. It reads CSV logs, accounts for time zones and reports downtime for each site. You can [try the sample data](https://github.com/olalondon1/outage-union#try-it) with Python alone.
 
