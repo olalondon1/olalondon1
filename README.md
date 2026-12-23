@@ -1,6 +1,6 @@
-![Olanrewaju James Adeniran • Ibadan, Nigeria • Python and Godot](./ibadan.svg)
+![Olanrewaju James Adeniran • Nigeria • Python and Godot](./profile.svg)
 
-I build small Python tools for problems that show up in schools, homes and community projects. When I’m away from spreadsheets and network logs, I write branching stories in Godot.
+I’m a developer based in **Nigeria**. I build Python tools that schools and community groups can use offline, wherever they are. I also write branching stories in Godot.
 
 ## How long was the internet actually down?
 
