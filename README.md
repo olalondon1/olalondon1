@@ -28,6 +28,43 @@ In [Eternal Hearts — Beyond Destiny](https://github.com/olalondon1/EternalHear
 
 If you try one of my projects, open an issue in its repository and tell me what happened. I’m especially interested in cases my examples miss.
 
+## GitHub Packages
+
+All six tools are available as public Docker images for **Linux/AMD64**. Select a package to see its versions, or expand the installation commands below.
+
+| Package | What it does |
+| :--- | :--- |
+| [Data Pace](https://github.com/users/olalondon1/packages/container/package/data-pace) | Forecast data usage and calculate a daily allowance that keeps a shared internet plan within its limit. |
+| [Outage Union](https://github.com/users/olalondon1/packages/container/package/outage-union) | Merge overlapping outage reports across time zones to calculate downtime per site without double counting. |
+| [Contrast Pair](https://github.com/users/olalondon1/packages/container/package/contrast-pair) | Check text and background colours against WCAG contrast thresholds and find a more readable alternative. |
+| [Kit Ledger](https://github.com/users/olalondon1/packages/container/package/kit-ledger) | Track equipment loans, returns and overdue items offline in a local SQLite database. |
+| [Surplus Route](https://github.com/users/olalondon1/packages/container/package/surplus-route) | Match food donations to requests by pickup zone and pack size, prioritising items closest to expiry. |
+| [Rain Tank Log](https://github.com/users/olalondon1/packages/container/package/rain-tank-log) | Use daily rainfall and water demand to compare tank sizes, overflow and unmet irrigation needs. |
+
+<details>
+<summary><strong>Install with Docker and run a sample</strong></summary>
+
+With Docker running, copy the line for the tool you want. On Apple silicon, these images require AMD64 emulation.
+
+```sh
+docker pull --platform linux/amd64 ghcr.io/olalondon1/data-pace:latest
+docker pull --platform linux/amd64 ghcr.io/olalondon1/outage-union:latest
+docker pull --platform linux/amd64 ghcr.io/olalondon1/contrast-pair:latest
+docker pull --platform linux/amd64 ghcr.io/olalondon1/kit-ledger:latest
+docker pull --platform linux/amd64 ghcr.io/olalondon1/surplus-route:latest
+docker pull --platform linux/amd64 ghcr.io/olalondon1/rain-tank-log:latest
+```
+
+Try **Outage Union** with the sample CSV included in the image. The two outages at the Lab site total 50 minutes.
+
+```sh
+docker run --rm --platform linux/amd64 ghcr.io/olalondon1/outage-union:latest /opt/tool/example.csv
+```
+
+For **Kit Ledger**, mount a writable directory and point `--db` to a file there so your loan records survive container removal.
+
+</details>
+
 ## Curated GitHub Stars
 
 - **[Python Development](https://github.com/stars/olalondon1/lists/python-development)** — Test Python code with pytest, format it with Ruff, design terminal output with Rich and analyse colours with ColorAide.
