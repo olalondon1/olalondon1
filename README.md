@@ -1,5 +1,7 @@
 ![Olanrewaju James Adeniran • Nigeria • Python and Godot](./profile.svg)
 
+**[Projects](https://github.com/olalondon1?tab=projects)** &nbsp; · &nbsp; **[Packages](https://github.com/olalondon1?tab=packages)** &nbsp; · &nbsp; **[Stars](https://github.com/olalondon1?tab=stars)**
+
 I’m a developer based in **Nigeria**. I build Python tools that schools and community groups can use offline, wherever they are. I also write branching stories in Godot.
 
 **I’m open to remote work and collaborations worldwide.**
