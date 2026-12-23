@@ -27,3 +27,11 @@ I built [Outage Union](https://github.com/olalondon1/outage-union) to catch that
 In [Eternal Hearts — Beyond Destiny](https://github.com/olalondon1/EternalHearts), a photograph changes who you meet on a rooftop. I’m building this branching story in **Godot** with **GDScript**, exploring how a game can remember a promise you kept or broke.
 
 If you try one of my projects, open an issue in its repository and tell me what happened. I’m especially interested in cases my examples miss.
+
+## Curated GitHub Stars
+
+- **[Python Development](https://github.com/stars/olalondon1/lists/python-development)** — Test Python code with pytest, format it with Ruff, design terminal output with Rich and analyse colours with ColorAide.
+- **[Godot Engine & Testing](https://github.com/stars/olalondon1/lists/godot-engine-testing)** — Explore the official Godot engine, documentation and demos, then test game logic with GUT.
+- **[Game Design & Development](https://github.com/stars/olalondon1/lists/game-design-development)** — Build branching dialogue with Dialogic, animate sprites in Aseprite and prototype games with pygame-ce.
+- **[Data Analysis & Visualization](https://github.com/stars/olalondon1/lists/data-analysis-visualization)** — Prepare CSV files with csvkit, explore SQLite databases with Datasette and analyse networks with NetworkX.
+- **[Developer Resources](https://github.com/stars/olalondon1/lists/developer-resources)** — Browse curated collections of public APIs, self-hosted software and system administration references.
