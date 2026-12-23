@@ -54,7 +54,7 @@ jobs:
           ENTRYPOINT ["python", "/opt/tool/app.py"]
           CMD ["--help"]
           DOCKER
-          docker build --label "org.opencontainers.image.source=$repo"             --label "org.opencontainers.image.revision=$REV"             --label "org.opencontainers.image.description=$(sed -n '3p' src/README.md | cut -c1-250)"             -t "ghcr.io/olalondon1/$TOOL:$REV" build
+          docker build --provenance=false --label "org.opencontainers.image.source=https://github.com/olalondon1/olalondon1" --label "org.opencontainers.image.url=$repo" --label "org.opencontainers.image.revision=$REV" --label "org.opencontainers.image.description=$(sed -n '3p' src/README.md | cut -c1-250)" -t "ghcr.io/olalondon1/$TOOL:$REV" build
           docker run --rm --network none "ghcr.io/olalondon1/$TOOL:$REV" --help
       - name: Publish the tested image
         env:
