@@ -1,0 +1,25 @@
+![Olanrewaju James Adeniran • Ibadan, Nigeria • Python and Godot](./ibadan.svg)
+
+I build small Python tools for problems that show up in schools, homes and community projects. When I’m away from spreadsheets and network logs, I write branching stories in Godot.
+
+## How long was the internet actually down?
+
+Imagine a router reports an outage from **09:00 to 09:30**. A second monitor reports **09:20 to 09:45**. Adding those reports gives 55 minutes, but the network was down for **45 minutes**.
+
+I built [Outage Union](https://github.com/olalondon1/outage-union) to catch that overlap. It reads CSV logs, accounts for time zones and reports downtime for each site. You can [try the sample data](https://github.com/olalondon1/outage-union#try-it) with Python alone.
+
+## More tools for everyday decisions
+
+| Question | Project |
+| :--- | :--- |
+| How much data can we use each day before renewal? | [Data Pace](https://github.com/olalondon1/data-pace) |
+| Who borrowed the lab projector, and when is it due? | [Kit Ledger](https://github.com/olalondon1/kit-ledger) |
+| Would a bigger rainwater tank keep the school garden watered? | [Rain Tank Log](https://github.com/olalondon1/rain-tank-log) |
+| Which donated food should we send out first? | [Surplus Route](https://github.com/olalondon1/surplus-route) |
+| Does this text colour have enough contrast for readers? | [Contrast Pair](https://github.com/olalondon1/contrast-pair) |
+
+## A wedding that never happened
+
+In [Eternal Hearts — Beyond Destiny](https://github.com/olalondon1/EternalHearts), a photograph changes who you meet on a rooftop. I’m building this branching story in **Godot** with **GDScript**, exploring how a game can remember a promise you kept or broke.
+
+If you try one of my projects, open an issue in its repository and tell me what happened. I’m especially interested in cases my examples miss.
